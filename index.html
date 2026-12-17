@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quran Vision AI</title>
+<style>
+:root{--bg:#081711;--panel:#10251c;--panel2:#163327;--gold:#d7b978;--text:#f5f1e8;--muted:#a9b9ad;--line:#294638}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#1b4634 0%,var(--bg) 55%);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+header{padding:24px max(20px,calc((100% - 1100px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px}
+.logo{width:48px;height:48px;border:1px solid var(--gold);border-radius:15px;display:grid;place-items:center;color:var(--gold);font-size:25px}
+h1{font-size:22px;margin:0}header p{margin:4px 0 0;color:var(--muted);font-size:13px}
+main{max-width:1100px;margin:32px auto;padding:0 20px;display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+.card{background:linear-gradient(160deg,#142d22,#0e2119);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 20px 60px #0003}
+h2{font-size:18px;margin:0 0 20px}.field{margin:16px 0}label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+select,input{width:100%;padding:13px 14px;border-radius:10px;background:#091a13;border:1px solid #365745;color:var(--text);font-size:14px;outline:none}
+select:focus,input:focus{border-color:var(--gold)}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{width:100%;padding:15px;border:0;border-radius:11px;background:linear-gradient(100deg,#c8a55f,#ead49d);color:#17251b;font-weight:800;font-size:15px;cursor:pointer;margin-top:10px}
+button:disabled{opacity:.55;cursor:wait}.note{font-size:12px;line-height:1.6;color:var(--muted)}
+.preview{min-height:245px;border-radius:14px;background:linear-gradient(160deg,#274e44,#132c2c 55%,#0b1714);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.preview:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#06130dcc),radial-gradient(circle at 75% 25%,#d7b97888,transparent 16%)}
+.mountains{position:absolute;bottom:0;left:0;right:0;height:55%;background:#21483d;clip-path:polygon(0 65%,18% 15%,33% 72%,54% 5%,74% 70%,88% 25%,100% 65%,100% 100%,0 100%)}
+.previewtext{position:relative;z-index:1}.previewtext strong{display:block;color:#f3dfb0;font-size:25px;margin-bottom:8px}.previewtext span{font-size:12px;color:#fff}
+.status{margin-top:18px;padding:15px;border-radius:12px;background:#091a13;border:1px solid var(--line);display:none}
+.track{height:7px;background:#263d32;border-radius:10px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:var(--gold);transition:width .4s}
+.status p{margin:0;font-size:13px;color:var(--muted)}.download{display:none;text-decoration:none;text-align:center;background:#1c6b48;color:white;padding:13px;border-radius:10px;margin-top:12px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chip{font-size:11px;color:#e7d5a8;border:1px solid #5b6848;border-radius:20px;padding:6px 10px}
+footer{text-align:center;color:#82958a;font-size:11px;padding:10px 20px 30px}
+@media(max-width:760px){main{grid-template-columns:1fr;margin:18px auto}.card{padding:19px}header{padding:18px 20px}}
+</style></head>
+<body>
+<header><div class="logo">۞</div><div><h1>Quran Vision AI</h1><p>Cinematic Quran recitation video studio</p></div></header>
+<main>
+<section class="card">
+<h2>Create a new Quran video</h2>
+<div class="field"><label for="surah">Select Surah</label><select id="surah"><option>Loading Surahs…</option></select></div>
+<div class="twocol">
+<div class="field"><label for="start">Starting verse</label><input id="start" type="number" min="1" value="1"></div>
+<div class="field"><label for="end">Ending verse (blank = complete Surah)</label><input id="end" type="number" min="1" placeholder="Complete Surah"></div>
+</div>
+<div class="field"><label>Reciter</label><input value="Mishary Rashid Alafasy" disabled></div>
+<div class="field"><label>On-screen text</label><input value="Arabic + Urdu + English" disabled></div>
+<div class="field"><label>Video format</label><input value="YouTube Landscape · 1920 × 1080 · 16:9" disabled></div>
+<button id="generate">✦ Generate Quran Video</button>
+<p class="note">The application fetches Quran text, translations and recitation from AlQuran Cloud. Long Surahs can take several minutes to render.</p>
+<div class="status" id="status"><p id="message">Preparing…</p><div class="track"><div class="bar" id="bar"></div></div><p id="pct">0%</p><a class="download" id="download">Download MP4 to this computer</a></div>
+</section>
+<section class="card">
+<h2>Your video style</h2>
+<div class="preview"><div class="mountains"></div><div class="previewtext"><strong>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</strong><span>Cinematic nature • Quran recitation • Verse translations</span></div></div>
+<div class="chips"><span class="chip">Nature backgrounds</span><span class="chip">Alafasy recitation</span><span class="chip">Arabic captions</span><span class="chip">Urdu translation</span><span class="chip">English translation</span><span class="chip">1080p MP4</span></div>
+<div style="margin-top:22px"><h2>How it works</h2><p class="note">1. Choose a Surah and verse range.<br>2. Generate to retrieve authentic recitation and verified source text.<br>3. The renderer places each verse and both translations on screen at the verse's audio boundary.<br>4. Download the finished MP4 directly to your computer.</p></div>
+<div class="note" style="border-top:1px solid var(--line);padding-top:14px;margin-top:18px">Quran text is displayed from the selected source; it is not generated by AI. Please review the final video and confirm recording and translation usage rights before publishing.</div>
+</section>
+</main>
+<footer>Quran Vision AI · Built for respectful Quran video production</footer>
+<script>
+const sel=document.getElementById('surah'), gen=document.getElementById('generate');
+let currentJob=null, poller=null;
+async function loadSurahs(){try{const r=await fetch('/api/surahs');if(!r.ok)throw Error(await r.text());const data=await r.json();sel.innerHTML=data.map(s=>`<option value="${s.number}" data-ayahs="${s.ayahs}">${s.number}. ${s.english} — ${s.name} (${s.ayahs} verses)</option>`).join('');sel.addEventListener('change',()=>{document.getElementById('start').max=sel.selectedOptions[0].dataset.ayahs;document.getElementById('end').max=sel.selectedOptions[0].dataset.ayahs});sel.dispatchEvent(new Event('change'));}catch(e){sel.innerHTML='<option>Unable to load Surahs — refresh page</option>';}}
+function showStatus(msg,p){document.getElementById('status').style.display='block';document.getElementById('message').textContent=msg;document.getElementById('bar').style.width=p+'%';document.getElementById('pct').textContent=p+'%';}
+async function poll(){try{const r=await fetch('/api/status/'+currentJob);const j=await r.json();showStatus(j.message||j.status,j.progress||0);if(j.status==='done'){clearInterval(poller);gen.disabled=false;const a=document.getElementById('download');a.href=j.file;a.download=j.filename;a.style.display='block';a.textContent='⬇ Download '+j.filename;}else if(j.status==='error'){clearInterval(poller);gen.disabled=false;showStatus('Error: '+j.message,0);} }catch(e){clearInterval(poller);gen.disabled=false;showStatus('Connection lost. Check the server logs and try again.',0);}}
+gen.addEventListener('click',async()=>{const s=sel.selectedOptions[0];if(!s||!s.value)return;const start=Number(document.getElementById('start').value||1),end=Number(document.getElementById('end').value||0);if(start<1||(end&&end<start)||start>Number(s.dataset.ayahs)||end>Number(s.dataset.ayahs)){alert('Please enter a valid verse range.');return;}gen.disabled=true;document.getElementById('download').style.display='none';showStatus('Starting video generation…',1);try{const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({surah:Number(s.value),start_ayah:start,end_ayah:end||null})});const j=await r.json();if(!r.ok)throw Error(j.detail||'Could not start job');currentJob=j.job_id;await poll();poller=setInterval(poll,2500);}catch(e){gen.disabled=false;showStatus('Error: '+e.message,0);}});
+loadSurahs();
+</script></body></html>

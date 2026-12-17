@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: quran-vision-ai
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: PEXELS_API_KEY
+        sync: false
